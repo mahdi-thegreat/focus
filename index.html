@@ -715,7 +715,7 @@ html[data-theme=dark] .ds-bar i{background:color-mix(in srgb,var(--bi) 50%,#171d
   .project-grid{grid-template-columns:1fr 1fr}
   .project-card{padding:13px}
 }
-.fab{position:fixed;right:20px;bottom:22px;width:48px;height:48px;border-radius:50%;background:#5578dc;color:#fff;font-size:26px;line-height:1;padding:0;display:grid;place-items:center;box-shadow:0 8px 22px rgba(60,90,200,.35);z-index:9}
+.fab{position:fixed;right:20px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-size:26px;line-height:1;padding:0;display:grid;place-items:center;box-shadow:0 8px 22px rgba(60,90,200,.35);z-index:9}
 .fab:hover{background:#4769cc}
 @media(max-width:600px){.fab{bottom:78px;right:16px;width:46px;height:46px}}
 .ibtn{width:38px;height:38px;border-radius:11px;display:inline-grid;place-items:center;padding:0}
@@ -724,7 +724,7 @@ html[data-theme=dark] .ds-bar i{background:color-mix(in srgb,var(--bi) 50%,#171d
 html[data-theme=dark]{--bg:#0e1320;--surface:#171d2d;--ink:#e7eaf3;--muted:#8d97ad;--line:#273047;--blue:#7f9bf2;--blue-light:#222e52;--shadow:0 8px 28px rgba(0,0,0,.35);color-scheme:dark}
 html[data-theme=dark] .btn{background:#1c2438}
 html[data-theme=dark] .btn:hover{background:#242d45}
-html[data-theme=dark] .btn.primary{background:#5578dc;border-color:#5578dc;color:#fff}
+html[data-theme=dark] .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
 html[data-theme=dark] .btn.primary:hover{background:#6586e8}
 html[data-theme=dark] .btn.danger{background:#3a1f26;color:#ff9aa5;border-color:#5a2b35}
 html[data-theme=dark] .btn.danger:hover{background:#47252d}
@@ -748,7 +748,7 @@ html[data-theme=dark] .day-col:not(:last-child){border-left-color:#273047}
 html[data-theme=dark] .time-labels{background:#131929}
 html[data-theme=dark] .time-label{color:#6f7a93}
 html[data-theme=dark] .hour-row{border-bottom-color:#232b40}
-html[data-theme=dark] .block.project{background:color-mix(in srgb,var(--pi,#7f9bf2) 24%,#171d2d);border-color:color-mix(in srgb,var(--pi,#7f9bf2) 55%,#171d2d);color:color-mix(in srgb,var(--pi,#7f9bf2) 30%,#fff)}
+html[data-theme=dark] .block.project{background:color-mix(in srgb,var(--pi,var(--blue)) 24%,#171d2d);border-color:color-mix(in srgb,var(--pi,var(--blue)) 55%,#171d2d);color:color-mix(in srgb,var(--pi,var(--blue)) 30%,#fff)}
 html[data-theme=dark] .block.free{background:#171d2d;border-color:#323c58;color:#aab4cc}
 html[data-theme=dark] .commit-item{background:#1b2236}
 html[data-theme=dark] .commit-item:hover{background:#222b45}
@@ -773,7 +773,7 @@ html[data-theme=dark] .log-row{color:#9aa5bf;border-bottom-color:#232b40}
 html[data-theme=dark] .toast{background:#2a3454}
 html[data-theme=dark] .wk-row .trk{background:#222a40}
 html[data-theme=dark] .wk-row .nm span:last-child{filter:brightness(1.7)}
-html[data-theme=dark] .dp-day.sel{background:#5578dc;color:#fff}
+html[data-theme=dark] .dp-day.sel{background:var(--blue);color:#fff}
 /* نوار پایین گوشی: قرص شناور */
 @media(max-width:600px){
   .mobile-nav{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));height:64px;padding:8px;gap:4px;justify-content:stretch;border-radius:22px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 30px rgba(30,45,90,.2),inset 0 1px 0 rgba(255,255,255,.85);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}
@@ -900,6 +900,11 @@ html[data-theme=dark] .wk-bar i,html[data-theme=dark] .wk-row .trk i{background:
 .auth-links button:hover{color:var(--blue)}
 .sync.click{cursor:pointer}
 html[data-theme=dark] .field input{color:var(--ink)}
+/* ===== New look: warm paper + forest green ===== */
+:root{--bg:#f6f1e9;--surface:#fffdf9;--ink:#2a2620;--muted:#8a8274;--line:#e8dfd0;--blue:#2f7a5f;--blue-light:#e3f0ea;--radius:14px;--shadow:0 2px 0 rgba(60,45,20,.04),0 10px 30px rgba(60,45,20,.07)}
+html[data-theme=dark]{--bg:#14120f;--surface:#1e1b16;--ink:#efe9dc;--muted:#a09784;--line:#332e25;--blue:#5fc29a;--blue-light:#1f3a2f;--shadow:0 8px 28px rgba(0,0,0,.4)}
+body{letter-spacing:0}
+.tabs,.nav{border-radius:14px}
 </style>
 </head>
 
@@ -908,7 +913,7 @@ html[data-theme=dark] .field input{color:var(--ink)}
 
 <header class="topbar">
   <div class="brand">
-    <div class="logo"><svg width="42" height="42" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#185FA5"/><circle cx="60" cy="60" r="34" fill="none" stroke="#B5D4F4" stroke-opacity=".35" stroke-width="8"/><circle cx="60" cy="60" r="34" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="150 64" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="10" fill="#FAC775"/></svg></div>
+    <div class="logo"><svg width="42" height="42" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#2f7a5f"/><circle cx="60" cy="60" r="34" fill="none" stroke="#d6efe3" stroke-opacity=".35" stroke-width="8"/><circle cx="60" cy="60" r="34" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="150 64" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="10" fill="#e9b44c"/></svg></div>
     <div>
       <h1>فوکوس</h1>
       <small>برنامه‌ریز شخصی و مدیریت اجرا</small>
