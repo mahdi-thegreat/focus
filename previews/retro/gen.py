@@ -51,3 +51,17 @@ body{background-image:radial-gradient(#d9cdb0 1.2px,transparent 1.2px);backgroun
 }
 for k,(t,css) in themes.items():
     open(k+'.html','w').write(f'<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{t}</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet"><style>{common}{css}</style>{body}')
+
+top=open('top.tmp').read()
+def proj(name,desc,pct,t,d,m,c):
+    return f'<section class="win pc"><div class="tb"><i></i><i></i><i></i><b>{name}</b><span class="wb">{pct}٪</span></div><div class="bd {c}"><p>{desc}</p><div class="bar"><span style="width:{pct}%"></span></div><div class="meta"><span>📋 {t} تسک</span><span>✅ {d} انجام‌شده</span><span>⏱ {m} ساعت</span></div></div></section>'
+P=[('فوکوس: بازطراحی اپ','طراحی ظاهر جدید و همگام‌سازی ابری',72,24,17,38,'c1'),('یادگیری زبان آلمانی','رسیدن به سطح B1 تا پایان بهار',45,40,18,64,'c2'),('کتاب معماری نرم‌افزار','مطالعه و خلاصه‌نویسی ۱۲ فصل',58,12,7,21,'c3'),('سفر زمستانی','برنامه‌ریزی مسیر، اقامت و بلیط',30,10,3,6,'c4'),('کارهای اداری','مالیات، بیمه و قبض‌ها',85,14,12,9,'c1'),('وب‌سایت شخصی','نمونه‌کارها و وبلاگ',20,15,3,11,'c2')]
+cards=''.join(proj(*p) for p in P)
+def col(t,items,c): return f'<div class="kc"><h3 class="{c}">{t}<span>{len(items)}</span></h3>'+''.join(f'<div class="tk"><b>{a}</b><small>{b}</small></div>' for a,b in items)+'</div>'
+kan=col('برای انجام',[('طراحی صفحه بایگانی','اولویت بالا · ۲ ساعت'),('تست روی موبایل','اولویت متوسط · ۱ ساعت'),('نوشتن راهنما','اولویت کم · ۳۰ دقیقه')],'c1')+col('در حال انجام',[('طراحی صفحه ورود','اولویت بالا · ۷۲٪'),('همگام‌سازی چنددستگاهی','اولویت بالا · ۴۰٪')],'c4')+col('انجام‌شده',[('اتصال به Supabase','دیروز'),('صفحه پروژه‌ها','۳ روز پیش'),('پشتیبان‌گیری','هفته پیش'),('حالت تاریک','هفته پیش')],'c3')
+pbody=f'<div class="app"><header class="top">{top}</header><h2 class="h2">پروژه‌ها <small>۶ پروژه فعال</small></h2><div class="pgrid">{cards}</div><h2 class="h2">برد پروژه: فوکوس <small>بازطراحی اپ</small></h2><div class="kan">{kan}</div></div>'
+extra='''.h2{margin:24px 0 14px;font-size:20px}.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}.pc .bd{padding:14px}.pc p{margin:0 0 4px;color:var(--ink);opacity:.8;font-size:13px}.meta{display:flex;gap:12px;font-size:12px;font-weight:700;flex-wrap:wrap}
+.kan{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}@media(max-width:860px){.kan{grid-template-columns:1fr}}.kc{background:var(--surface);border:var(--bw) solid var(--ink);border-radius:var(--rw);box-shadow:var(--shw);padding:12px;display:flex;flex-direction:column;gap:10px}
+.kc h3{margin:0;padding:6px 12px;border:var(--bw) solid var(--ink);border-radius:var(--r);display:flex;justify-content:space-between;font-size:14px}.tk{border:var(--bw) solid var(--ink);border-radius:var(--r);padding:8px 12px;background:var(--bg);box-shadow:var(--sh)}.tk b{display:block}'''
+for k,(t,css) in themes.items():
+    open('projects-'+k[0]+'.html','w').write(f'<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پروژه‌ها · {t}</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet"><style>{common}{css}{extra}</style>{pbody}')
