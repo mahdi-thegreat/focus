@@ -26,12 +26,13 @@ Alongside the loop it holds projects (پروژه‌ها) and personal matters th
 
 ## Positioning
 
-Planning, live recording and review sit in one place and are compared against each other: what was planned in مشارطه versus what really happened in مراقبه, judged in محاسبه. (Inferred from the repository; not yet confirmed.)
+Planning, live recording and review sit in one place and are compared against each other: what was planned in مشارطه versus what really happened in مراقبه, judged in محاسبه. This is one of the things that sets it apart, not the only one.
 
 ## Operating Context
 
 - Tabs: مراقبه (today, default), مشارطه (planner calendar and habits), محاسبه (day review, week, project totals), پروژه‌ها, پرونده‌ها, بایگانی.
-- Used both as a Claude artifact and as a website with sign-in. Changes from several devices are merged. Which of these is used daily, and on what screen, is not confirmed.
+- Daily use is the website with sign-in, mostly on a computer. The phone is for adding quick updates. Changes from several devices are merged.
+- The same code also runs as a Claude artifact.
 
 ## Capabilities and Constraints
 
@@ -67,5 +68,6 @@ Name: FOCUS (فوکوس). Type: Vazirmatn. Light and dark themes.
 ## Open Questions
 
 - Visual direction (current design or the retro mockups).
-- معاش: the proposal is that projects lose their own kanban, a project holds a "ابر کار" (cloud of tasks), and each task has its own kanban, follow-ups and notes. Not confirmed or built.
+- معاش: projects lose their own kanban, a project holds a "ابر کار" (cloud of tasks), and each task has its own kanban, follow-ups and notes. The owner agrees with this for the most part; the remaining differences are not yet stated. Not built.
+- What else sets FOCUS apart besides plan-versus-reality.
 - Accessibility needs beyond sensible defaults have not been stated.
